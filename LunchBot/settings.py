@@ -34,6 +34,7 @@ ALLOWED_HOSTS = []
 INSTALLED_APPS = [
     'tinymce',
     'rest_framework',
+    'account',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -151,7 +152,7 @@ TINYMCE_DEFAULT_CONFIG = {
 
 
 
-#AUTH_USER_MODEL = 'account.Account'
+AUTH_USER_MODEL = 'account.Account'
 
 
 REST_FRAMEWORK = {
