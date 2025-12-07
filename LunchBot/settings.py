@@ -151,7 +151,7 @@ TINYMCE_DEFAULT_CONFIG = {
 
 
 
-AUTH_USER_MODEL = 'account.Account'
+#AUTH_USER_MODEL = 'account.Account'
 
 
 REST_FRAMEWORK = {
