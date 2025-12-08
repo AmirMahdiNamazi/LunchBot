@@ -22,6 +22,20 @@ class AccountManager(BaseUserManager):
         account_staff.save(using=self._db)
         return account_staff
     
+    def create_chef(self, email, username, name, password, skill="chef"):
+        account_chef = self.model(email=email, username=username, name=name, skill=skill)
+        account_chef.set_password(password)
+        account_chef.is_active = True
+        account_chef.save(using=self._db)
+        return account_chef
+    
+    def create_cook(self, email, username, name, password, skill="cook"):
+        account_cook = self.model(email=email, username=username, name=name, skill=skill)
+        account_cook.set_password(password)
+        account_cook.is_active = True
+        account_cook.save(using=self._db)
+        return account_cook
+    
     def create_amateur(self, email, username, name, password, skill="amateur"):
         account_amateur = self.model(email=email, username=username, name=name, skill = skill)
         account_amateur.set_password(password)
@@ -56,6 +70,8 @@ class Account(AbstractBaseUser):
     is_superuser = models.BooleanField(default=False)
     
     objects = AccountManager()
+    
+    
     def __str__(self):
         return self.username
     
