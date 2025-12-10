@@ -1,13 +1,14 @@
 import  openai
 from LunchBot import settings
-
+from  models import  AIAnswer, ChatBox
+from account.models import Account
 
 class OpenAIClient:
     
     def __init__(self):
         self.client = openai.OpenAI(openai_api_key= settings.OPENAI_API_KEY)
         
-    def create_chat_completion(self, user_massage:str, role: str, model:str = "gpt-5-mini", max_token = 150):
+    def create_chat_completion(self, user_massage:str, user:Account, model:str = "gpt-5-mini", max_token = 150):
         
         example = {"type": "object",
             "properties": {
@@ -24,7 +25,7 @@ class OpenAIClient:
                       "amateur": "You Are A Housekeeper Who Wants To Cook A Meal Explain The Recipe With Kitchen Measurements And In Short Sentences And Use Emoji",
                       "learner": "You Are A Nobe Guy In Cooking Explain The Recipe With Kitchen Measurements And Use Emoji"}
         
-        answer = self.client.responses.create(model = model, massages = [{"role": "system", "content": roles_dict.get(role)}, {"role": "user", "content":[{"type": "text", "text": user_massage}]}], structured_output = example)
+        answer = self.client.responses.create(model = model, massages = [{"role": "system", "content": roles_dict.get(user.skill)}, {"role": "user", "content":[{"type": "text", "text": user_massage}]}], structured_output = example)
         
         answer_img = openai.Image.create(
                 prompt=user_massage,
@@ -34,3 +35,8 @@ class OpenAIClient:
         
         imgs = [data['url'] for data in answer_img['data']]
         recipe = answer.output[0].content[0]
+        
+        ai_resualt = AIAnswer.objects.create(prompt = user_massage,user = user , openai_answer = recipe, role =user.skill ,imgs = imgs[0])
+        ai_resualt.save()
+        
+        return ai_resualt
