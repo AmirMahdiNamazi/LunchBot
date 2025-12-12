@@ -1,11 +1,26 @@
 from django.db import models
 from account.models import Account
 
-class AIAnswer(models.Model):
-    prompt = models.TextField()
+class AIResponse(models.Model):
+
+    ROLE_CHOICES = [
+        ("chef", "Chef"),
+        ("cook", "Cook"),
+        ("amateur", "Amateur"),
+        ("learner", "Learner"),
+    ]
+
+    prompt = models.CharField(max_length=200)
     user = models.ForeignKey(Account, on_delete=models.CASCADE)
+
     openai_answer = models.JSONField()
-    img = models.URLField()
-    role = models.CharField()
-    date = models.DateTimeField(auto_now_add=True, auto_now=True)
-    
+
+    img = models.URLField(null=True, blank=True)
+
+    role = models.CharField(max_length=20, choices=ROLE_CHOICES)
+
+    date = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.prompt[:30]}"
+
