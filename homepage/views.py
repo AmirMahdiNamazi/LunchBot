@@ -5,6 +5,7 @@ from api.models import AIResponse
 from api.openai_client import OpenAIClient
 from django.contrib.auth.decorators import login_required
 import  json
+from .utils import decode_escapes
 from dataclasses import asdict
 
 class HomePageView(View):
@@ -26,7 +27,7 @@ class HomePageView(View):
             prompt = form.cleaned_data["prompt"]
             client = OpenAIClient()
             response = client.create_chat_completion(user_ms = prompt, user=request.user)
-            response_save = AIResponse.objects.create(prompt=prompt, user = request.user, openai_answer  = json.loads(response.choices[0].message.content), role = request.user.skill)
+            response_save = AIResponse.objects.create(prompt=prompt, user = request.user, openai_answer  = response, role = request.user.skill)
             response_save.save()
             form = AIChatForm(initial={"user": request.user})
             responses = AIResponse.objects.filter(user=request.user).order_by('-date')[:5 ]
@@ -34,7 +35,7 @@ class HomePageView(View):
             content = {
             "form" : form,
             "responses" : responses,
-            "last": json.loads(response.choices[0].message.content),
+            "last": response,
             }
             return render(request,"homepage/home.html", context = content)
             
