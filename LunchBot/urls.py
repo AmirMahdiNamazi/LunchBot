@@ -24,4 +24,5 @@ urlpatterns = [
     path('tinymce/', include('tinymce.urls')),
     path('account/', include('account.urls')),
     path('api/', include('api.urls')),
+    path('', include('homepage.urls')),
 ]+ static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)

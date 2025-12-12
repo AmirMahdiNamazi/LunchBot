@@ -15,8 +15,6 @@ class AIResponse(models.Model):
 
     openai_answer = models.JSONField()
 
-    img = models.URLField(null=True, blank=True)
-
     role = models.CharField(max_length=20, choices=ROLE_CHOICES)
 
     date = models.DateTimeField(auto_now_add=True)
