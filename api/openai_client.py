@@ -9,7 +9,7 @@ class OpenAIClient:
         self.Client = openai.OpenAI(api_key= settings.OPENAI_API_KEY)
         
     def create_chat_completion(self, user_ms: str, user: Account, model: str = "gpt-4o-mini", max_token: int = 150):
-        # تعریف schema JSON برای دستور پخت
+
         example = {
             "type": "object",
             "properties": {
@@ -43,7 +43,6 @@ class OpenAIClient:
             "required": ["title", "ingredients", "steps"]
         }
 
-        # تعریف نقش‌ها بر اساس سطح کاربر
         roles_dict = {
             "chef": "You Are A Professional Chef At A Restaurant Give Some Advices To Cook Better Food With SI Units",
             "cook": "You Are A Normal Cook At A Restaurant Explain The Recipe With SI Units Completely",
@@ -51,7 +50,7 @@ class OpenAIClient:
             "learner": "You Are A Nobe Guy In Cooking Explain The Recipe With Kitchen Measurements And Use Emoji"
         }
 
-        # درخواست به OpenAI
+
         response = self.Client.chat.completions.create(
             model=model,
             messages=[
@@ -67,12 +66,12 @@ class OpenAIClient:
             }
         )
 
-        # ======== استخراج JSON تمیز بدون متا ========
+
         try:
             message_content = response.choices[0].message.content
             content_dict = json.loads(message_content)
         except Exception as e:
-            content_dict = {"error": f"مشکل در استخراج JSON: {e}"}
+            content_dict = {"error": f"Error In Extracting JSON: {e}"}
 
         return content_dict
 
