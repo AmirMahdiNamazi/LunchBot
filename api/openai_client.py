@@ -83,3 +83,6 @@ class OpenAIClient:
             size=size
         )
         return [data.url for data in response.data]
+
+
+

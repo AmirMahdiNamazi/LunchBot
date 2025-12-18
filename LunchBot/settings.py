@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'account',
     'api',
+    'langchain_ai',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
