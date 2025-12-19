@@ -1,6 +1,7 @@
 from django.urls import path
-from .views import HomePageView
+from .views import HomePageViewByOpenAI, HomePageViewByLangChain
 
 urlpatterns = [
-    path("", HomePageView.as_view(), name="home")
+    path("", HomePageViewByOpenAI.as_view(), name="home"),
+    path("lc/", HomePageViewByLangChain.as_view(), name="home_langchain")
 ]
